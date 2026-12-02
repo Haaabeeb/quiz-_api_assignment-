@@ -7,11 +7,11 @@
 
 ## Group Members
 
-| Student Name | Student ID |
-|--------------|------------|
-| Shahd Assi    | 1230652    |
-| Habeeb       | 1231086    |
-| Shaymaa       | 1232590    |
+| Student Name   | Student ID |
+|--------------  |------------|
+| Shahd Assi     | 1230652    |
+| Habeeb Ali Ahma| 1231086    |
+| Shaymaa Elayan | 1232590    |
 
 ## Project Description
 
