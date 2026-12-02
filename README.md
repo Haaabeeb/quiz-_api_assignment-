@@ -9,7 +9,7 @@
 
 | Student Name | Student ID |
 |--------------|------------|
-| Shahd       | 1230652    |
+| Shahd Assi    | 1230652    |
 | Habeeb       | 1231086    |
 | Shaymaa       | 1232590    |
 
