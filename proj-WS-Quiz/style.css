@@ -1,45 +1,43 @@
+
+
 * {
     box-sizing: border-box;
 }
 
 body {
     font-family: Arial, sans-serif;
-    background: linear-gradient(135deg, #EFEBF7, #B2A9D5);
+    background: linear-gradient(135deg, #eee9ff, #e2edf9);
     min-height: 100vh;
     margin: 0;
     display: flex;
     justify-content: center;
     align-items: center;
     padding: 20px;
-    color: #2D214D;
+    color: #302943;
 }
 
 .container {
-    background: #F8F5FC;
+    background: white;
     width: 100%;
     max-width: 550px;
     padding: 35px;
-    border-radius: 22px;
-    border: 1px solid #C9BEDF;
-    border-top: 7px solid #2D214D;
-    box-shadow: 0 12px 35px rgba(45, 33, 77, 0.15),
-                0 3px 10px rgba(45, 33, 77, 0.06);
+    border-radius: 24px;
+    box-shadow: 0 15px 40px #6653a320;
 }
 
 h1 {
-    color: #2D214D;
+    color: #7355c5;
     font-size: 38px;
     text-align: center;
     margin-bottom: 10px;
 }
 
 h2 {
-    color: #35264F;
     line-height: 1.5;
 }
 
 p {
-    color: #645578;
+    color: #817990;
     text-align: center;
     line-height: 1.6;
 }
@@ -50,77 +48,69 @@ label {
     margin-bottom: 8px;
     font-weight: bold;
     font-size: 14px;
-    color: #35264F;
 }
 
 select,
 input[type="search"] {
     width: 100%;
     padding: 13px;
-    border: 1px solid #CFC3E2;
+    border: 1px solid #ddd5ef;
     border-radius: 10px;
-    background: #EAE4F5;
-    color: #35264F;
+    background: #faf8ff;
+    color: #302943;
     font-size: 15px;
-    box-shadow: inset 0 1px 3px rgba(45, 33, 77, 0.04);
-}
-
-select:focus,
-input[type="search"]:focus {
-    outline: none;
-    border-color: #8974B1;
-    box-shadow: 0 0 0 3px rgba(137, 116, 177, 0.12);
 }
 
 button {
     width: 100%;
     padding: 14px;
     margin-top: 15px;
-    background: #49366F;
+    background: #8064ce;
     color: white;
     border: none;
     border-radius: 10px;
     font-size: 15px;
-    font-weight: bold;
     cursor: pointer;
     transition: 0.2s;
-    box-shadow: 0 4px 10px rgba(73, 54, 111, 0.12);
 }
 
-button:hover:not(:disabled) {
-    background: #35264F;
-}
+    button:hover:not(:disabled) {
+        background: #694bb9;
+    }
+
+/* Answer buttons */
 
 #answers button {
-    background: #EAE4F5;
-    color: #35264F;
-    border: 1px solid #CFC3E2;
+    background: #f5f1ff;
+    color: #403654;
+    border: 1px solid #ddd5ef;
     text-align: left;
-    box-shadow: 0 2px 5px rgba(45, 33, 77, 0.04);
 }
 
-#answers button:hover:not(:disabled) {
-    background: #DDD3EF;
-}
+    #answers button:hover:not(:disabled) {
+        background: #e8dfff;
+    }
 
-#answers button.correct {
-    background: #D9F5E5;
-    color: #19663C;
-    border-color: #83CCA2;
-}
+    #answers button.correct {
+        background: #d9f5e5;
+        color: #21834e;
+        border-color: #83cca2;
+    }
 
-#answers button.wrong {
-    background: #FFE3E7;
-    color: #A32D46;
-    border-color: #E5A1AC;
-}
+    #answers button.wrong {
+        background: #ffe3e7;
+        color: #b93d53;
+        border-color: #e5a1ac;
+    }
 
 button:disabled {
     cursor: default;
 }
 
+/* Quiz progress */
+
 #progress {
-    color: #35264F;
+    color: #8064ce;
     font-weight: bold;
 }
 
@@ -128,26 +118,34 @@ button:disabled {
     font-weight: bold;
 }
 
+/* Quiz result */
+
 #result {
     text-align: center;
 }
 
 #score {
     font-size: 42px;
-    color: #2D214D;
+    color: #7355c5;
     font-weight: bold;
 }
 
+/* Error messages */
+
 #message {
-    color: #A32D46;
+    color: #b93d53;
 }
+
+/* Footer */
 
 footer {
     text-align: center;
     margin-top: 30px;
-    color: #796A90;
+    color: #a29aaf;
     font-size: 12px;
 }
+
+/* Search and filtering */
 
 #filterMessage {
     font-size: 13px;
@@ -155,10 +153,23 @@ footer {
     margin: 6px 0 0;
 }
 
-#filterMessage:empty {
-    display: none;
-}
+    #filterMessage:empty {
+        display: none;
+    }
 
 #startButton:disabled {
     opacity: 0.55;
 }
+
+/* Flag quiz */
+#flag {
+    width: 240px;
+    max-width: 100%;
+    height: 150px;
+    object-fit: contain;
+    margin: 10px auto;
+}
+
+    #flag:not([hidden]) {
+        display: block;
+    }
