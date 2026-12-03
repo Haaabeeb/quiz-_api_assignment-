@@ -1,45 +1,83 @@
 
-
 * {
     box-sizing: border-box;
 }
 
 body {
     font-family: Arial, sans-serif;
-    background: linear-gradient(135deg, #eee9ff, #e2edf9);
+    background: linear-gradient(135deg, #F0E9FA, #C3B0DF);
     min-height: 100vh;
     margin: 0;
     display: flex;
     justify-content: center;
     align-items: center;
-    padding: 20px;
-    color: #302943;
+    padding: 25px;
+    color: #382052;
 }
 
 .container {
-    background: white;
+    background: #FAF7FF;
     width: 100%;
     max-width: 550px;
-    padding: 35px;
-    border-radius: 24px;
-    box-shadow: 0 15px 40px #6653a320;
+    padding: 40px;
+    border-radius: 28px;
+    border: 1px solid #FFFFFF;
+    box-shadow: 0 18px 50px rgba(56, 32, 82, 0.16);
 }
 
 h1 {
-    color: #7355c5;
-    font-size: 38px;
+    color: #382052;
+    font-size: 42px;
+    font-weight: 800;
     text-align: center;
-    margin-bottom: 10px;
+    letter-spacing: -1px;
+    margin: 0 0 25px;
 }
 
 h2 {
+    color: #382052;
     line-height: 1.5;
+    font-size: 23px;
 }
 
 p {
-    color: #817990;
+    color: #82718F;
     text-align: center;
-    line-height: 1.6;
+    line-height: 1.7;
+}
+
+#welcome {
+    text-align: center;
+    padding: 20px 0 10px;
+}
+
+#welcome h2 {
+    color: #694391;
+    font-size: 26px;
+    margin: 0 0 18px;
+}
+
+#welcome p {
+    font-size: 15px;
+    max-width: 350px;
+    margin: 12px auto;
+    line-height: 1.8;
+}
+
+#setup:has(#quizSettings[hidden]) {
+    text-align: center;
+}
+
+#setup:has(#quizSettings[hidden]) label[for="mode"] {
+    text-align: center;
+    margin-top: 25px;
+}
+
+#setup:has(#quizSettings[hidden]) #mode {
+    text-align: center;
+    max-width: 350px;
+    margin: 0 auto;
+    display: block;
 }
 
 label {
@@ -48,128 +86,224 @@ label {
     margin-bottom: 8px;
     font-weight: bold;
     font-size: 14px;
+    color: #382052;
 }
 
 select,
 input[type="search"] {
     width: 100%;
-    padding: 13px;
-    border: 1px solid #ddd5ef;
-    border-radius: 10px;
-    background: #faf8ff;
-    color: #302943;
+    padding: 15px;
+    border: 1px solid #D5C4E9;
+    border-radius: 12px;
+    background: #EEE6F8;
+    color: #382052;
     font-size: 15px;
+    transition: 0.25s;
+}
+
+select {
+    cursor: pointer;
+}
+
+select:focus,
+input[type="search"]:focus {
+    outline: none;
+    border-color: #9673B8;
+    box-shadow: 0 0 0 4px rgba(105, 67, 145, 0.10);
+    background: #F5EFFC;
+}
+
+input[type="search"]::placeholder {
+    color: #9A88AB;
 }
 
 button {
     width: 100%;
-    padding: 14px;
-    margin-top: 15px;
-    background: #8064ce;
+    padding: 15px;
+    margin-top: 18px;
+    background: linear-gradient(135deg, #7951A4, #543278);
     color: white;
     border: none;
-    border-radius: 10px;
+    border-radius: 12px;
     font-size: 15px;
+    font-weight: bold;
     cursor: pointer;
-    transition: 0.2s;
+    transition: 0.25s;
+    box-shadow: 0 5px 12px rgba(105, 67, 145, 0.18);
 }
 
-    button:hover:not(:disabled) {
-        background: #694bb9;
-    }
+button:hover:not(:disabled) {
+    background: linear-gradient(135deg, #694391, #382052);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 18px rgba(105, 67, 145, 0.25);
+}
 
-/* Answer buttons */
+button:active:not(:disabled) {
+    transform: translateY(0);
+}
+
+#answers {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 25px;
+}
 
 #answers button {
-    background: #f5f1ff;
-    color: #403654;
-    border: 1px solid #ddd5ef;
+    background: #EEE6F8;
+    color: #382052;
+    border: 1px solid #D5C4E9;
     text-align: left;
+    margin: 0;
+    padding: 16px;
+    font-weight: normal;
+    box-shadow: none;
 }
 
-    #answers button:hover:not(:disabled) {
-        background: #e8dfff;
-    }
+#answers button:hover:not(:disabled) {
+    background: #E2D4F1;
+    border-color: #9673B8;
+    transform: translateY(-2px);
+}
 
-    #answers button.correct {
-        background: #d9f5e5;
-        color: #21834e;
-        border-color: #83cca2;
-    }
+#answers button.correct {
+    background: #D9F0E2;
+    color: #276749;
+    border-color: #92C5A5;
+    font-weight: bold;
+}
 
-    #answers button.wrong {
-        background: #ffe3e7;
-        color: #b93d53;
-        border-color: #e5a1ac;
-    }
+#answers button.wrong {
+    background: #F7DFE4;
+    color: #A63D50;
+    border-color: #D9A0AC;
+    font-weight: bold;
+}
 
 button:disabled {
     cursor: default;
+    transform: none;
 }
 
-/* Quiz progress */
-
 #progress {
-    color: #8064ce;
+    color: #694391;
     font-weight: bold;
+    background: #EEE6F8;
+    border-radius: 30px;
+    padding: 10px 18px;
+    width: fit-content;
+    margin: 0 auto 25px;
+    font-size: 14px;
+}
+
+#question {
+    text-align: center;
+    font-size: 22px;
+    line-height: 1.6;
 }
 
 #feedback {
     font-weight: bold;
+    font-size: 16px;
+    margin-top: 20px;
 }
-
-/* Quiz result */
 
 #result {
     text-align: center;
+    padding: 20px 0;
+}
+
+#result h2 {
+    font-size: 28px;
+    color: #694391;
 }
 
 #score {
-    font-size: 42px;
-    color: #7355c5;
+    font-size: 44px;
+    color: #694391;
     font-weight: bold;
+    background: #EEE6F8;
+    padding: 25px 15px;
+    border-radius: 20px;
+    margin: 25px 0;
 }
-
-/* Error messages */
 
 #message {
-    color: #b93d53;
+    color: #A63D50;
+    font-size: 14px;
 }
 
-/* Footer */
+#message:empty,
+#feedback:empty {
+    display: none;
+}
 
 footer {
     text-align: center;
-    margin-top: 30px;
-    color: #a29aaf;
+    margin-top: 35px;
+    padding-top: 20px;
+    border-top: 1px solid #E5DAF1;
+    color: #9483A5;
     font-size: 12px;
+    line-height: 1.6;
 }
-
-/* Search and filtering */
 
 #filterMessage {
     font-size: 13px;
     text-align: left;
     margin: 6px 0 0;
+    color: #82718F;
 }
 
-    #filterMessage:empty {
-        display: none;
-    }
+#filterMessage:empty {
+    display: none;
+}
 
 #startButton:disabled {
     opacity: 0.55;
+    box-shadow: none;
 }
 
-/* Flag quiz */
 #flag {
     width: 240px;
     max-width: 100%;
     height: 150px;
     object-fit: contain;
-    margin: 10px auto;
+    margin: 20px auto;
+    border-radius: 10px;
 }
 
-    #flag:not([hidden]) {
-        display: block;
+#flag:not([hidden]) {
+    display: block;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+@media (max-width: 600px) {
+    body {
+        padding: 15px;
     }
+
+    .container {
+        padding: 25px;
+        border-radius: 22px;
+    }
+
+    h1 {
+        font-size: 34px;
+    }
+
+    #welcome h2 {
+        font-size: 23px;
+    }
+
+    #question {
+        font-size: 20px;
+    }
+
+    #score {
+        font-size: 32px;
+    }
+}
