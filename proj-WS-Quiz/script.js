@@ -101,16 +101,17 @@ function shuffle(items) {
 
 function createFlagQuestions(data, amount) {
     let countries = [];
+
     for (let country of data) {
+        if (country.alpha2Code === "IL") continue;
+
         if (country.name && country.flags && country.flags.svg &&
             !countries.some(function (item) {
-                return item.name === country.name || item.flags.svg === country.flags.svg;
+                return item.name === country.name ||
+                       item.flags.svg === country.flags.svg;
             })) {
             countries.push(country);
         }
-    }
-    if (countries.length < Math.max(amount, 4)) {
-        throw new Error("Not enough countries");
     }
 
     shuffle(countries);
