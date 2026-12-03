@@ -31,8 +31,8 @@ Users can choose a quiz type, answer questions, receive immediate feedback, view
 
 ## Technologies Used
 
-- HTML5
-- CSS3
+- HTML
+- CSS
 - JavaScript
 - Fetch API
 - REST APIs and JSON
